@@ -21,9 +21,13 @@ def historical_data_extract(interval="hourly",start_date="2025-01-01",end_date="
 def data_load(json_data,interval="hourly"):
 
     base_dir = Path(__file__).resolve().parents[1]
+    load_time=datetime.now(timezone.utc).strftime("%Y_%m_%d_%H_%M_%S")
+
+
     # raw storage for json
     raw_dir = base_dir / "data" / "raw"
     raw_dir.mkdir(parents=True, exist_ok=True)
+    csv_path = raw_dir / f"{interval}_data_{load_time}.csv"
     raw_path.write_text(json.dumps(json_data), encoding="utf-8")
 
 
@@ -31,19 +35,14 @@ def data_load(json_data,interval="hourly"):
     processed_dir = base_dir / "data" / "processed"
     processed_dir.mkdir(parents=True, exist_ok=True)
 
-    # Data from json
+    # Dataframe from json
     df = pd.DataFrame(json_data[interval])
-    
-    
-
     for col in ["latitude", "longitude", "elevation", "timezone"]:
         df[col] = json_data[col]    
         
 
-    load_time=datetime.now(timezone.utc).strftime("%Y_%m_%d_%H_%M_%S")
 
     csv_path = processed_dir / f"{interval}_data_{load_time}.csv"
-
     print(f"Data loaded to {csv_path}")
     df.to_csv(csv_path, index=False)
     
