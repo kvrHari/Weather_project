@@ -12,13 +12,10 @@ def historical_data_extract(interval="hourly",start_date="2025-01-01",end_date="
         # print(interval,start_date,end_date,params[interval])
         url = "https://archive-api.open-meteo.com/v1/archive"
         final_url=f"{url}?latitude={latitude}&longitude={longitude}&start_date={start_date}&end_date={end_date}&{interval}={','.join(params[interval])}"
-        response= requests.get(final_url)
-        # print(final_url)
-        if response.status_code!=200:
-            return f"Invalid response please try again! {response}"
-        else:
-            print(f"Status = {response.status_code} ")
-            return response
+        response= requests.get(final_url,timeout=30)
+        response.raise_for_status()
+        print(f"Status = {response.status_code} ")
+        return response
         
 
 def data_load(json_data,interval="hourly"):
@@ -34,7 +31,7 @@ def data_load(json_data,interval="hourly"):
     processed_dir = base_dir / "data" / "processed"
     processed_dir.mkdir(parents=True, exist_ok=True)
 
-    # Data to json
+    # Data from json
     df = pd.DataFrame(json_data[interval])
     
     
