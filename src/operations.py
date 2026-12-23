@@ -26,6 +26,8 @@ def data_load(json_data,interval="hourly"):
     # raw storage for json
     raw_dir = base_dir / "data" / "raw"
     raw_dir.mkdir(parents=True, exist_ok=True)
+    raw_path.write_text(json.dumps(json_data), encoding="utf-8")
+
     
     # processed for csv storage
     processed_dir = base_dir / "data" / "processed"
