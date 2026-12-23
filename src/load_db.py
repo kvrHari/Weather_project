@@ -14,4 +14,4 @@ for interval in ["hourly","daily"]:
     count = conn.execute(f"SELECT COUNT(*) FROM {interval}_weather").fetchone()[0]
     print(f"{interval}: {count} rows")
 
-conn.close
+conn.close()
