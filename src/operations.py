@@ -27,7 +27,7 @@ def data_load(json_data,interval="hourly"):
     # raw storage for json
     raw_dir = base_dir / "data" / "raw"
     raw_dir.mkdir(parents=True, exist_ok=True)
-    csv_path = raw_dir / f"{interval}_data_{load_time}.csv"
+    raw_path = raw_dir / f"{interval}_data_{load_time}.json"
     raw_path.write_text(json.dumps(json_data), encoding="utf-8")
 
 
