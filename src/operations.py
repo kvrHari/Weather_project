@@ -2,6 +2,7 @@ import requests
 from datetime import datetime, timezone
 import pandas as pd
 from pathlib import Path
+import json
 
 
 def historical_data_extract(interval="hourly",start_date="2025-01-01",end_date="2025-12-01",latitude=52.52,longitude=13.41,params="") :
@@ -28,7 +29,7 @@ def data_load(json_data,interval="hourly"):
     raw_dir.mkdir(parents=True, exist_ok=True)
     raw_path.write_text(json.dumps(json_data), encoding="utf-8")
 
-    
+
     # processed for csv storage
     processed_dir = base_dir / "data" / "processed"
     processed_dir.mkdir(parents=True, exist_ok=True)
