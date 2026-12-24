@@ -1,5 +1,6 @@
-requests
-datetime
+
 pandas
 pathlib
 duckdb
+sqlalchemy
+pyscopg
