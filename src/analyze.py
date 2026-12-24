@@ -1,4 +1,4 @@
-import pathlib as Path 
+from pathlib import Path 
 import duckdb
 
 
@@ -13,7 +13,7 @@ conn.sql(
             round(sum(precipitation_sum),1) AS total_rain_mm,
     FROM daily_weather
     GROUP BY city,month
-    ORDER_BY vity,month
+    ORDER BY vity,month
     """).show(max_rows=30)
 
 conn.close()
